@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NookCode — Desarrollo Web</title>
+  <link rel="icon" href="IMG/LOGO%20DE%20NOOKCODE.svg" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Fondo general del sitio
+            nookbg: '#262C3A',      // gris azulado oscuro (todas las secciones)
+            // Acentos
+            nookteal: '#6366F1',    // índigo vibrante
+            nookorange: '#EAB308',  // ámbar/amarillo
+          },
+          boxShadow: {
+            'nook-lg': '0 25px 50px -12px rgba(0, 0, 0, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Estilos pequeños -->
+  <style>
+    .hidden-anti { position: absolute; left: -9999px; top: -9999px; }
+  </style>
+
+  <meta name="description" content="Desarrollamos sitios web a medida, con código limpio, documentación clara y despliegue en la nube. NookCode — Desarrollo Web.">
+</head>
+<body class="antialiased bg-nookbg text-slate-100">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-nookbg/95 backdrop-blur-md border-b border-slate-700">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <img src="IMG/LOGO%20DE%20NOOKCODE.svg" alt="NookCode" class="h-12 w-auto" />
+        <span class="hidden sm:inline-block text-sm font-extrabold text-slate-100">NookCode</span>
+      </div>
+
+      <nav class="hidden md:flex gap-6 items-center">
+        <a href="#home" class="text-sm font-semibold text-slate-300 hover:text-white transition">Home</a>
+        <a href="#servicios" class="text-sm font-semibold text-slate-300 hover:text-white transition">Servicios</a>
+        <a href="#quienes" class="text-sm font-semibold text-slate-300 hover:text-white transition">Quiénes somos</a>
+        <a href="#equipo" class="text-sm font-semibold text-slate-300 hover:text-white transition">Equipo</a>
+        <a href="#proceso" class="text-sm font-semibold text-slate-300 hover:text-white transition">Proceso</a>
+        <a href="#contacto" class="text-sm font-semibold text-slate-300 hover:text-white transition">Contáctanos</a>
+      </nav>
+
+      <a href="#contacto" class="inline-flex items-center gap-2 rounded-full bg-nookteal px-4 py-2 text-sm font-semibold text-white shadow-nook-lg hover:opacity-90 transition">
+        <span>Agenda tu web</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 py-16 lg:py-20 flex flex-col lg:flex-row gap-10 items-center">
+        <div class="flex-1 space-y-6" data-aos="fade-up">
+          <span class="inline-flex items-center gap-2 rounded-full bg-slate-900/80 px-3 py-1 text-xs font-semibold text-slate-100 border border-slate-700/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-nookteal"></span>
+            Sitios web con código limpio + documentación clara
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-50">
+            Desarrollo web que se entiende, se mantiene y te pertenece.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-200 max-w-xl">
+            Construimos tu sitio web con buenas prácticas de código, documentación entregada y despliegue transparente en la nube.
+            Olvídate del típico “código bloqueado” que nadie quiere tocar.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#contacto" class="inline-flex items-center gap-2 rounded-full bg-nookteal px-5 py-2.5 text-sm font-semibold text-white shadow-nook-lg hover:opacity-90 transition">
+              <span>Quiero cotizar mi web</span>
+            </a>
+            <a href="#servicios" class="inline-flex items-center gap-2 rounded-full border border-slate-500 px-5 py-2.5 text-sm font-semibold text-slate-100 hover:bg-slate-900/60 transition">
+              <span>Ver servicios</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs sm:text-sm text-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex w-6 h-6 items-center justify-content-center rounded-full bg-slate-900/70 text-nookteal text-xs border border-slate-700">
+                &lt;/&gt;
+              </span>
+              <span>Código limpio y versionado</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex w-6 h-6 items-center justify-center rounded-full bg-slate-900/70 text-nookorange text-xs border border-slate-700">
+                📄
+              </span>
+              <span>Documentación entregada</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex w-6 h-6 items-center justify-center rounded-full bg-slate-900/70 text-slate-100 text-xs border border-slate-700">
+                ☁️
+              </span>
+              <span>Deploy en la nube (Netlify)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1" data-aos="zoom-in">
+          <div class="relative rounded-3xl bg-slate-900 border border-slate-700 shadow-nook-lg px-4 py-5 sm:px-6 sm:py-7">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-[10px] uppercase tracking-[0.14em] text-slate-400 font-semibold">
+                nookcode.dev • preview
+              </span>
+            </div>
+<pre class="text-xs sm:text-[13px] leading-relaxed font-mono text-slate-100 overflow-x-auto">
+<span class="text-slate-500">// Ejemplo de stack para tu proyecto</span>
+<span class="text-nookteal">const</span> proyectoWeb = {
+  nombre: <span class="text-emerald-400">'Sitio de tu marca'</span>,
+  stack: [<span class="text-emerald-400">'HTML'</span>, <span class="text-emerald-400">'CSS/Tailwind'</span>, <span class="text-emerald-400">'JS'</span>],
+  despliegue: <span class="text-emerald-400">'Netlify'</span>,
+  repositorio: <span class="text-emerald-400">'Git'</span>,
+  editable: <span class="text-emerald-400">true</span>,
+  documentado: <span class="text-emerald-400">true</span>
+};
+
+<span class="text-slate-500">// Lo construimos juntos, y te queda todo a tu nombre.</span>
+</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-14 sm:py-16 border-t border-slate-700 bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="space-y-3" data-aos="fade-up">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-nookteal">
+            servicios
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50">
+            Elige cómo partimos con tu web.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+            Te ayudamos desde lo más básico (dominio y estructura) hasta un sitio totalmente desarrollado y listo para escalar.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Servicio 1 -->
+          <article class="relative rounded-2xl border border-slate-700 bg-slate-900/80 p-5 shadow-nook-lg" data-aos="fade-up">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-slate-800 text-nookorange text-lg">
+                🌐
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-50">
+                Asesoría de dominio + estructura
+              </h3>
+            </div>
+            <p class="text-sm text-slate-300 mb-3">
+              Te ayudamos a definir dominio, hosting y estructura inicial de tu sitio, para que tenga sentido con tu marca y sea fácil de escalar.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-4 list-disc list-inside">
+              <li>Revisión de nombres de dominio disponibles</li>
+              <li>Mapa simple de secciones (home, servicios, contacto, etc.)</li>
+              <li>Recomendaciones técnicas según tu nivel y presupuesto</li>
+            </ul>
+            <p class="text-xs text-slate-400">
+              Ideal si aún no sabes por dónde partir y quieres tomar buenas decisiones desde el inicio.
+            </p>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="relative rounded-2xl border border-slate-700 bg-slate-900/80 p-5 shadow-nook-lg" data-aos="fade-up" data-aos-delay="80">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-slate-800 text-nookteal text-lg">
+                &lt;/&gt;
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-50">
+                Sitio web a medida (con código)
+              </h3>
+            </div>
+            <p class="text-sm text-slate-300 mb-3">
+              Desarrollamos tu web con HTML, CSS (Tailwind) y JS, lista para escalar y mejorar con el tiempo.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-4 list-disc list-inside">
+              <li>Diseño adaptable a móvil, tablet y desktop</li>
+              <li>Código limpio, comentado y versionado (Git)</li>
+              <li>Formulario de contacto funcional + envío de correos</li>
+              <li>Checklist básico de rendimiento y SEO técnico inicial</li>
+            </ul>
+            <p class="text-xs text-slate-400">
+              Perfecto si quieres un sitio que no dependa de plantillas cerradas y realmente sea tuyo.
+            </p>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="relative rounded-2xl border border-slate-700 bg-slate-900/80 p-5 shadow-nook-lg" data-aos="fade-up" data-aos-delay="140">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="inline-flex w-9 h-9 items-center justify-center rounded-full bg-slate-800 text-slate-100 text-lg">
+                🧩
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-50">
+                WordPress con buenas prácticas
+              </h3>
+            </div>
+            <p class="text-sm text-slate-300 mb-3">
+              Si necesitas WordPress, lo dejamos limpio, liviano y administrable, sin recargar tu sitio de plugins innecesarios.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-4 list-disc list-inside">
+              <li>Instalación y configuración base</li>
+              <li>Selección de temas y plugins livianos</li>
+              <li>Buenas prácticas de seguridad y backups básicos</li>
+            </ul>
+            <p class="text-xs text-slate-400">
+              Pensado para negocios que requieren autoadministración, pero sin sacrificar rendimiento ni claridad.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiénes somos -->
+    <section id="quienes" class="py-14 sm:py-16 border-t border-slate-700 bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 grid gap-10 lg:grid-cols-2 items-center">
+        <div data-aos="fade-right">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-nookteal mb-3">
+            quiénes somos
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50 mb-4">
+            NookCode: desarrollo web con foco en claridad y transparencia.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 mb-3">
+            NookCode nace de la necesidad de tener sitios web que cualquier desarrollador pueda entender, mantener y mejorar con el tiempo.
+            Sin código bloqueado, sin “te cobro extra para tocar eso” y sin depender de una sola persona.
+          </p>
+          <p class="text-sm sm:text-base text-slate-300 mb-4">
+            Trabajamos con una estructura clara: definición de objetivos, diseño, desarrollo, documentación y despliegue.
+            Buscamos que tú entiendas lo que se está haciendo, para que tengas control real sobre tu proyecto.
+          </p>
+          <ul class="text-sm text-slate-200 space-y-2">
+            <li class="flex gap-2">
+              <span class="mt-1 inline-block w-1.5 h-1.5 rounded-full bg-nookteal"></span>
+              <span>Comunicación simple, sin tecnicismos innecesarios.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="mt-1 inline-block w-1.5 h-1.5 rounded-full bg-nookorange"></span>
+              <span>Entregables claros: código, documentación y accesos.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="mt-1 inline-block w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+              <span>Enfoque en sitios livianos, funcionales y escalables.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div data-aos="fade-left">
+          <div class="rounded-3xl border border-slate-700 bg-slate-900/90 p-5 shadow-nook-lg space-y-4">
+            <h3 class="text-sm font-semibold text-slate-200">
+              ¿Qué te entregamos al final del proyecto?
+            </h3>
+            <ul class="text-xs sm:text-sm text-slate-300 space-y-2">
+              <li class="flex gap-2">
+                <span class="mt-1 text-nookteal">✔</span>
+                <span>Código fuente completo del sitio (ej: repositorio en GitHub o comprimido .zip).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 text-nookteal">✔</span>
+                <span>Documento breve con la estructura del proyecto, dependencias y pasos básicos para actualizar.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 text-nookteal">✔</span>
+                <span>Deploy inicial en un servicio como Netlify o similar (configurado a tu nombre / correo).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 text-nookteal">✔</span>
+                <span>Capacitación breve para que sepas qué tienes, cómo se puede actualizar y qué límites tiene.</span>
+              </li>
+            </ul>
+            <p class="text-xs text-slate-400">
+              La idea es que, si mañana quieres sumar a otra persona al proyecto, pueda entender rápidamente cómo está construido tu sitio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" class="py-14 sm:py-16 border-t border-slate-700 bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="space-y-3" data-aos="fade-up">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-nookteal">
+            equipo
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50">
+            Quienes están detrás de NookCode.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+            Un equipo pequeño, pero obsesionado con el detalle, el código entendible y los proyectos que se pueden mantener en el tiempo.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Persona 1 -->
+          <article class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5 text-center shadow-nook-lg" data-aos="fade-up">
+            <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-slate-800">
+              <!-- Reemplaza src con la foto real -->
+              <img src="IMG/MATIAS.jpeg" alt="Nombre persona 1" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-base font-bold text-slate-50">
+              Matias Villalobos
+            </h3>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-nookteal mb-2">
+              CEO / Desarrollador FullStack
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Desarrollador Full-Stack con dominio integral del desarrollo web (Front-end y Back-end). Mi sólida trayectoria en Soporte TI me permite no solo construir aplicaciones robustas, sino también asegurar la estabilidad y operatividad a largo plazo de los sistemas críticos.
+            </p>
+          </article>
+
+          <!-- Persona 2 -->
+          <article class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5 text-center shadow-nook-lg" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-slate-800">
+              <img src="IMG/BRANDON.jpeg" alt="Nombre persona 2" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-base font-bold text-slate-50">
+              Brandon Cayuela
+            </h3>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-nookteal mb-2">
+              CEO / PMO Manager
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Lidero la visión técnica y la ejecución estratégica de proyectos, con una marcada pasión por el desarrollo de plataformas web innovadoras. Mi rol es asegurar que cada proyecto se construya de forma óptima y se entregue con éxito, alineado a los objetivos de negocio.
+            </p>
+          </article>
+
+          <!-- Persona 3 -->
+          <article class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5 text-center shadow-nook-lg" data-aos="fade-up" data-aos-delay="140">
+            <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-slate-800">
+              <img src="IMG/erick.jpg" alt="Nombre persona 3" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-base font-bold text-slate-50">
+              Erick Quinchavil
+            </h3>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-nookteal mb-2">
+              Cargo / Rol principal
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300">
+              El es erick
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="py-14 sm:py-16 border-t border-slate-700 bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 space-y-8">
+        <div class="space-y-3" data-aos="fade-up">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-nookteal">
+            proceso
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50">
+            ¿Cómo trabajamos tu sitio web?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+            No se trata solo de “hacer una página”, sino de construir algo que acompañe el crecimiento de tu proyecto.
+            Este es el flujo general que seguimos:
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5" data-aos="fade-up">
+            <p class="text-xs font-semibold text-nookteal mb-1">Paso 1</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-50 mb-2">
+              Reunión inicial y levantamiento
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Hablamos de tu proyecto, objetivos, público y lo que necesitas que el sitio haga hoy (y ojalá mañana).
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5" data-aos="fade-up" data-aos-delay="80">
+            <p class="text-xs font-semibold text-nookteal mb-1">Paso 2</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-50 mb-2">
+              Diseño y prototipo
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Definimos estructura, referencias visuales y el flujo de navegación. Si aplica, trabajamos un prototipo sencillo.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5" data-aos="fade-up" data-aos-delay="140">
+            <p class="text-xs font-semibold text-nookteal mb-1">Paso 3</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-50 mb-2">
+              Desarrollo y ajustes
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Construimos el sitio en base al diseño acordado, con entregas parciales para que puedas ir revisando.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/80 p-5" data-aos="fade-up" data-aos-delay="200">
+            <p class="text-xs font-semibold text-nookteal mb-1">Paso 4</p>
+            <h3 class="text-sm sm:text-base font-bold text-slate-50 mb-2">
+              Entrega, documentación y deploy
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Publicamos el sitio, te entregamos accesos, código y una documentación básica para que no quedes a ciegas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-14 sm:py-16 border-t border-slate-700 bg-nookbg">
+      <div class="max-w-6xl mx-auto px-4 grid gap-10 lg:grid-cols-2 items-start">
+        <div data-aos="fade-right">
+          <p class="text-xs font-semibold tracking-[0.22em] uppercase text-nookteal mb-3">
+            contáctanos
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-50 mb-3">
+            Conversemos sobre tu sitio web.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 mb-4">
+            Cuéntanos en qué etapa estás: si ya tienes dominio, si vienes desde cero o si necesitas ordenar algo que ya está armado.
+            Te respondemos con una propuesta clara, sin letra chica técnica.
+          </p>
+
+          <ul class="text-sm text-slate-300 space-y-2 mb-6">
+            <li class="flex gap-2">
+              <span class="mt-0.5">💬</span>
+              <span>Te respondemos por correo o coordinamos una llamada breve si es necesario.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="mt-0.5">📂</span>
+              <span>Si ya tienes algo avanzado (logos, textos, referencias), nos sirve mucho que lo compartas.</span>
+            </li>
+          </ul>
+
+          <a href="#contacto" class="inline-flex items-center gap-2 text-sm font-semibold text-nookteal hover:text-nookorange transition">
+            <span>Déjanos tu mensaje en el formulario →</span>
+          </a>
+        </div>
+
+        <!-- Formulario Netlify -->
+        <div data-aos="fade-left">
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/90 p-5 shadow-nook-lg">
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4" id="contact-form">
+              <input type="hidden" name="form-name" value="contact">
+              <p class="hidden-anti">
+                <label>Si eres humano, deja esto vacío: <input name="bot-field" /></label>
+              </p>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-200 mb-1" for="nombre">
+                  Nombre completo *
+                </label>
+                <input id="nombre" name="nombre" type="text" required
+                  class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-nookteal focus:border-transparent">
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-200 mb-1" for="email">
+                    Correo electrónico *
+                  </label>
+                  <input id="email" name="email" type="email" required
+                    class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-nookteal focus:border-transparent">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-200 mb-1" for="telefono">
+                    Teléfono / WhatsApp
+                  </label>
+                  <input id="telefono" name="telefono" type="tel"
+                    class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-nookteal focus:border-transparent">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-200 mb-1" for="tipo">
+                  ¿Qué necesitas?
+                </label>
+                <select id="tipo" name="tipo"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-nookteal focus:border-transparent">
+                  <option value="">Selecciona una opción</option>
+                  <option value="nuevo-sitio">Desarrollo de nuevo sitio</option>
+                  <option value="ajuste-sitio">Ajustes o mejoras a un sitio existente</option>
+                  <option value="asesoria">Asesoría técnica / estructura</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-200 mb-1" for="descripcion">
+                  Cuéntanos un poco más sobre tu proyecto *
+                </label>
+                <textarea id="descripcion" name="descripcion" rows="4" required
+                  class="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-nookteal focus:border-transparent"
+                  placeholder="Por ejemplo: tengo una marca de servicios, necesito mostrar quiénes somos, qué hacemos y un formulario de contacto."></textarea>
+              </div>
+
+              <button type="submit"
+                class="inline-flex w-full items-center justify-center rounded-full bg-nookteal px-4 py-2.5 text-sm font-semibold text-white shadow-nook-lg hover:opacity-90 transition">
+                Enviar mensaje
+              </button>
+
+              <p id="notification" class="text-xs text-center mt-2 text-slate-200"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-700 bg-nookbg">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-slate-300">
+        <span id="year"></span> © NookCode — Desarrollo Web. Todos los derechos reservados.
+      </p>
+      <p class="text-xs text-slate-400">
+        Sitio desarrollado con HTML, Tailwind CSS y un enfoque en código entendible.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // AOS init
+      AOS.init({
+        duration: 700,
+        offset: 80,
+        once: true
+      });
+
+      // Año footer
+      const yearSpan = document.getElementById('year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Scroll suave
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').substring(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Validación simple del formulario
+      const form = document.getElementById('contact-form');
+      const notification = document.getElementById('notification');
+
+      if (form && notification) {
+        const show = (msg, ok = true) => {
+          notification.textContent = msg;
+          notification.className = 'text-xs text-center mt-2 ' + (ok ? 'text-emerald-400' : 'text-red-400');
+        };
+
+        form.addEventListener('submit', function (e) {
+          const nombre = form.querySelector('input[name="nombre"]');
+          const email = form.querySelector('input[name="email"]');
+          const desc = form.querySelector('textarea[name="descripcion"]');
+
+          if (!nombre.value.trim() || !email.value.trim() || !desc.value.trim()) {
+            e.preventDefault();
+            show('Por favor completa los campos obligatorios antes de enviar.', false);
+            return;
+          }
+          show('Enviando... Gracias. Pronto nos contactaremos.', true);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
